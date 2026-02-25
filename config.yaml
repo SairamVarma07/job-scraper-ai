@@ -1,0 +1,30 @@
+# Job Scraper AI — default configuration
+# Override via CLI: --limit, --days, --output
+#
+# Sources: remoteok (free), google (needs SERPAPI_KEY in .env). Only entry/mid-level
+# software engineer jobs are kept when level_filter is entry_mid.
+# Speed: concurrency runs N requests at once (default 10). If you hit rate limits
+# (402/429), lower concurrency. For faster responses try model: "openai/gpt-4o-mini".
+
+scraper:
+  api_url: "https://remoteok.com/api"
+  user_agent: "Mozilla/5.0 (compatible; JobScraper/2.0)"
+  days: 7
+  sources:
+    - remoteok
+    - google
+  level_filter: entry_mid
+  google_queries:
+    - "entry level software engineer"
+    - "mid level software engineer"
+
+llm:
+  model: "moonshotai/kimi-k2.5"
+  max_tokens: 500
+  concurrency: 10
+  max_retries: 2
+  limit: 10
+  timeout: 45
+
+output:
+  default_filename: "jobs_last_24h.csv"
